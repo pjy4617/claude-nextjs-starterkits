@@ -6,7 +6,7 @@ import { siteConfig, navLinks } from "@/lib/constants"
 export function SiteFooter() {
   return (
     <footer className="border-t">
-      <div className="container py-10 md:py-12">
+      <div className="container mx-auto px-4 py-10 md:px-6 md:py-12">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
           {/* 브랜드 정보 */}
           <div className="space-y-3">
