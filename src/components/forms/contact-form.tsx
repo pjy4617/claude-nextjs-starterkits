@@ -1,5 +1,6 @@
 "use client"
 
+import { useState } from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
@@ -19,6 +20,8 @@ import { Textarea } from "@/components/ui/textarea"
 import { contactFormSchema, type ContactFormValues } from "@/lib/validations"
 
 export function ContactForm() {
+  const [isSubmitting, setIsSubmitting] = useState(false)
+
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactFormSchema),
     defaultValues: {
@@ -28,17 +31,42 @@ export function ContactForm() {
     },
   })
 
-  function onSubmit(data: ContactFormValues) {
-    // 실제 API 호출은 여기서 처리
-    console.log(data)
+  async function onSubmit(data: ContactFormValues) {
+    setIsSubmitting(true)
 
-    // 성공 토스트 표시
-    toast.success("메시지가 성공적으로 전송되었습니다!", {
-      description: "빠른 시일 내에 답변드리겠습니다.",
-    })
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      })
 
-    // 폼 초기화
-    form.reset()
+      const result = await response.json()
+
+      if (!response.ok) {
+        throw new Error(result.error || "전송에 실패했습니다.")
+      }
+
+      // 성공 토스트 표시
+      toast.success("메시지가 성공적으로 전송되었습니다!", {
+        description: "빠른 시일 내에 답변드리겠습니다.",
+      })
+
+      // 폼 초기화
+      form.reset()
+    } catch (error) {
+      // 에러 토스트 표시
+      toast.error(
+        error instanceof Error ? error.message : "전송 중 오류가 발생했습니다.",
+        {
+          description: "다시 시도해주세요.",
+        }
+      )
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
@@ -103,8 +131,8 @@ export function ContactForm() {
           )}
         />
 
-        <Button type="submit" className="w-full">
-          메시지 전송
+        <Button type="submit" className="w-full" disabled={isSubmitting}>
+          {isSubmitting ? "전송 중..." : "메시지 전송"}
         </Button>
       </form>
     </Form>
