@@ -1,0 +1,4 @@
+#!/bin/bash
+# Stop Hook 래퍼 스크립트
+cd "$(dirname "$0")/../.."
+npx tsx .claude/hooks/send-stop.ts
