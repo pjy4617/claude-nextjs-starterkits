@@ -43,6 +43,9 @@ export function SiteHeader() {
 
         {/* 우측 액션 */}
         <div className="flex flex-1 items-center justify-end space-x-2">
+          <Button asChild variant="default" size="sm" className="hidden md:inline-flex">
+            <Link href="/login">로그인</Link>
+          </Button>
           <ThemeToggle />
 
           {/* 모바일 메뉴 */}
@@ -69,6 +72,9 @@ export function SiteHeader() {
                     {link.title}
                   </Link>
                 ))}
+                <Button asChild variant="default" className="w-full mt-4">
+                  <Link href="/login">로그인</Link>
+                </Button>
               </div>
             </SheetContent>
           </Sheet>
